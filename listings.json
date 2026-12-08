@@ -1,7 +1,10 @@
 [
   {
-    "listing": "/posts.html",
+    "listing": "/index.html",
     "items": [
+      "/posts/2026-12-08-SAE-Research-Grant.html",
+      "/posts/2026-12-02-AASC-Mooloolaba.html",
+      "/posts/2026-11-28-Yanshan-Teaching.html",
       "/posts/2026-07-15-AcademiaChain.html",
       "/posts/2026-07-13-Jekyll-to-Quarto.html",
       "/posts/2026-07-06-CPAS-Website.html",
@@ -44,8 +47,11 @@
     ]
   },
   {
-    "listing": "/index.html",
+    "listing": "/posts.html",
     "items": [
+      "/posts/2026-12-08-SAE-Research-Grant.html",
+      "/posts/2026-12-02-AASC-Mooloolaba.html",
+      "/posts/2026-11-28-Yanshan-Teaching.html",
       "/posts/2026-07-15-AcademiaChain.html",
       "/posts/2026-07-13-Jekyll-to-Quarto.html",
       "/posts/2026-07-06-CPAS-Website.html",

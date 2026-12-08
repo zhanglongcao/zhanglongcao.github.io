@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -36,18 +39,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="./assets/images/favicon.ico" rel="icon">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a3abcb48aed19ff71160910e0eb1f1dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-ec02b014d60fd43c0d3589074878667e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-a3abcb48aed19ff71160910e0eb1f1dd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-3b28a6d603f65c9ad2daf5b9afa57c52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-12ad813eebb4e903380bb51328136e1a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-3b28a6d603f65c9ad2daf5b9afa57c52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -86,7 +90,7 @@ ul.task-list li input[type="checkbox"] {
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -109,6 +113,7 @@ ul.task-list li input[type="checkbox"] {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -138,13 +143,19 @@ ul.task-list li input[type="checkbox"] {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -238,6 +249,7 @@ ul.task-list li input[type="checkbox"] {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -252,15 +264,14 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Zhanglong Cao</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -304,8 +315,9 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -314,7 +326,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
@@ -324,6 +336,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#teaching" id="toc-teaching" class="nav-link" data-scroll-target="#teaching">Teaching</a></li>
   <li><a href="#supervision" id="toc-supervision" class="nav-link" data-scroll-target="#supervision">Supervision</a></li>
   <li><a href="#publications" id="toc-publications" class="nav-link" data-scroll-target="#publications">Publications</a></li>
+  <li><a href="#grants-awards" id="toc-grants-awards" class="nav-link" data-scroll-target="#grants-awards">Grants &amp; Awards</a></li>
   <li><a href="#conference-presentations-invited-seminars" id="toc-conference-presentations-invited-seminars" class="nav-link" data-scroll-target="#conference-presentations-invited-seminars">Conference Presentations &amp; Invited Seminars</a></li>
   <li><a href="#professional-service-engagement" id="toc-professional-service-engagement" class="nav-link" data-scroll-target="#professional-service-engagement">Professional Service &amp; Engagement</a></li>
   <li><a href="#software-applications" id="toc-software-applications" class="nav-link" data-scroll-target="#software-applications">Software &amp; Applications</a></li>
@@ -332,7 +345,7 @@ ul.task-list li input[type="checkbox"] {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -365,7 +378,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="cv-entry">
 <p><span class="cv-dates">Aug 2025 – Present</span> <br> <strong>Lecturer in Statistics</strong> — School of Electrical Engineering, Computing and Mathematical Sciences (EECMS), Curtin University</p>
 <ul>
-<li>Unit coordinator for STAT2001 (Semester 1, 2026) and STAT2004 Analytics for Observational Data (Semester 2, 2026)</li>
+<li>Unit coordinator for STAT2001/STAT5008 (Semester 1, 2026) and STAT2004 Analytics for Observational Data (Semester 2, 2026)</li>
 <li>Supervision of PhD, honours, and master’s project students in Bayesian, spatial, and applied statistics</li>
 <li>Leading statistical research in the GRDC on-farm experimentation (OFE) research portfolio</li>
 </ul>
@@ -399,6 +412,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>GRDC On-Farm Experimentation Portfolio (OFE 2C)</strong> — statistical lead; Milestone 3 achieved (2026). Design, spatial analysis, and simulation evaluation of large strip trials.</li>
 <li><strong>OFE simulation &amp; modelling methods</strong> — simulation studies comparing trial designs and analysis methods (GWR, LMM, GAM, Gaussian processes) for on-farm experiments.</li>
+<li><strong>Spatial sampling design &amp; data integration for OFE</strong> — geostatistical guidelines for soil and crop sampling in strip trials and for combining sparse samples with sensor maps; implemented in the R package <a href="https://www.zcao.space/ofeIntegrateR/">ofeIntegrateR</a>.</li>
 <li><strong>Bayesian ordinal models for crop development</strong> — cumulative logit models for growth-scale (Zadoks) and disease-severity data from WA field trials, with the Facey Group and DPIRD colleagues.</li>
 <li><strong>Weed control &amp; crop protection analytics (AHRI)</strong> — statistical analysis for Australian Herbicide Resistance Initiative studies, including long-term no-till (WANTFA) and pasture–crop rotation trials, with UWA collaborators.</li>
 <li><strong>Economics of crop protection &amp; genetic improvement</strong> — meta-analysis and economic modelling of fungicide inputs and crop genetic improvement with Curtin collaborators.</li>
@@ -408,37 +422,39 @@ ul.task-list li input[type="checkbox"] {
 <section id="teaching" class="level2">
 <h2 class="anchored" data-anchor-id="teaching">Teaching</h2>
 <ul>
-<li><strong>STAT2001</strong> — Unit Coordinator, Curtin University, Semester 1, 2026</li>
+<li><strong>STAT2001/STAT5008 Mathematical Statistics</strong> — Unit Coordinator, Curtin University, Semester 1, 2026</li>
 <li><strong>STAT2004 Analytics for Observational Data</strong> — Unit Coordinator, Curtin University, Semester 2, 2026</li>
-<li><strong>Principles of Statistics</strong> — Unit Coordinator, Yanshan University (China), November 2026</li>
+<li><strong>Principles of Statistics</strong> — Unit Coordinator, Yanshan University (China), November 2026 (10-day intensive unit, 90 students; Curtin–Yanshan international teaching collaboration)</li>
+<li><strong>STAT3001 Statistical Modelling</strong> — Lecturer, Curtin University, Semester 2, 2025</li>
 <li><strong>STATS 110 Summer School</strong> — Teaching Fellow, University of Otago, 2016–2018</li>
 </ul>
 </section>
 <section id="supervision" class="level2">
 <h2 class="anchored" data-anchor-id="supervision">Supervision</h2>
 <ul>
-<li><strong>PhD co-supervision</strong> — PhD candidate (MPhil upgraded to PhD) in on-farm experimentation statistics; a second PhD candidate commencing in 2026</li>
-<li><strong>Honours co-supervision</strong> — one-year honours project in actuarial science (ongoing)</li>
+<li><strong>HDR co-supervision</strong> — three HDR candidates: one converted from MPhil to PhD (passed Milestone 2, 2026); one commenced in May 2026 on an RTP scholarship (passed Milestone 1, 2026); and one continuing candidate</li>
+<li><strong>Honours supervision</strong> — actuarial science honours dissertation on valuing variable annuity portfolios with attention-based transformer models (2026)</li>
 <li><strong>Master’s project supervision (COMP6019)</strong> — two master’s computing project students, completed 2026</li>
-<li><strong>Student team project (ICTE3002/5001, Human Computer Interface)</strong> — supervised a student team building a mobile calendar &amp; scheduling app, completed 2026</li>
-<li><strong>Honours examination</strong> — external examiner for an honours thesis, 2026</li>
+<li><strong>Undergraduate projects (2026)</strong> — COMP3004 Computer Project; three MATH3004 Industrial Projects; an ICTE3002/5001 Human Computer Interface team project (mobile calendar &amp; scheduling app); and a UREP summer research project on machine-learning benchmarks for spectral data</li>
+<li><strong>Examination</strong> — Honours and Master’s thesis examiner (2024–present); HDR milestone examiner (2025–present)</li>
 </ul>
 </section>
 <section id="publications" class="level2">
 <h2 class="anchored" data-anchor-id="publications">Publications</h2>
-<section id="in-press-under-review-2026" class="level3">
-<h3 class="anchored" data-anchor-id="in-press-under-review-2026">In Press / Under Review (2026)</h3>
-<!-- TODO: replace with full citations once published -->
+<section id="preprints" class="level3">
+<h3 class="anchored" data-anchor-id="preprints">Preprints</h3>
 <ul>
-<li><strong>Ashworth, M., et al.&nbsp;(incl.&nbsp;Cao, Z.)</strong> Crop protection and weed competition study (AHRI). <em>Crop Protection</em> — accepted, 2026.</li>
-<li><strong>Ashworth, M., et al.&nbsp;(incl.&nbsp;Cao, Z.)</strong> Companion crop protection study (AHRI). <em>Crop Protection</em> — under review.</li>
-<li><strong>Ashworth, M., et al.&nbsp;(incl.&nbsp;Cao, Z.)</strong> Weed management study (AHRI). <em>Crop &amp; Pasture Science</em> — in revision.</li>
-<li><strong>Olita, T., et al.&nbsp;(incl.&nbsp;Cao, Z.)</strong> Crop genetic improvement analysis — submitted, June 2026.</li>
+<li><strong>Cao, Z., Rakshit, S., Kachigunda, B., Easton, J., Gibberd, M.</strong> (2026). Statistical Elements of a Successful Farm-scale Trial. arXiv preprint: <a href="https://arxiv.org/abs/2610.38297">2610.38297</a></li>
+<li><strong>Cao, Z., Megirian, R., Nguyen, M., Sparks, A.H.</strong> (2026). Bayesian Ordinal Analysis of Cereal Growth Stage Data from Oat Trials in Western Australia. arXiv preprint: <a href="https://arxiv.org/abs/2610.37384">2610.37384</a></li>
 </ul>
 </section>
 <section id="published" class="level3">
 <h3 class="anchored" data-anchor-id="published">Published</h3>
 <ul>
+<li><strong>Flower, K.C., Ashworth, M., Khalil, Y., Cordingley, N., Ward, P., Lujan Rocha, R., Baxter, S., Cao, Z.</strong> (2027). Seed set control in annual ryegrass (<em>Lolium rigidum</em>) is a major driver of long-term seedbank reduction in cropping systems. <em>European Journal of Agronomy</em>, 182, 128370. <a href="https://doi.org/10.1016/j.eja.2026.128370">DOI:10.1016/j.eja.2026.128370</a></li>
+<li><strong>Olita, T., Sharma, A., Cao, Z., Sheikh, A.T., See, P.T., Phan, H., Zerihun, A., Gibberd, M.</strong> (2026). Asymmetric Economic Impacts of Crop Genetic Resistance Gain and Loss: Evidence from the Wheat–Tan Spot Pathosystem. <em>Phytopathology</em>. <a href="https://doi.org/10.1094/PHYTO-03-26-0067-R">DOI:10.1094/PHYTO-03-26-0067-R</a></li>
+<li><strong>Ashworth, M., Lujan Rocha, R., Baxter, S., Khalil, Y., Cao, Z., Flower, K.</strong> (2026). Stacking wheat (<em>Triticum aestivum</em> L.) seeding rate and pre-emergent herbicide choice for annual ryegrass (<em>Lolium rigidum</em> Gaud.) control in dry-seeded crops. <em>Crop Protection</em>, 107769. <a href="https://doi.org/10.1016/j.cropro.2026.107769">DOI:10.1016/j.cropro.2026.107769</a></li>
+<li><strong>Ashworth, M., Lujan Rocha, R., Baxter, S., Khalil, Y., Cao, Z., Flower, K.</strong> (2026). Canola (<em>Brassica napus</em>) hybrids and higher crop seeding rate consistently reduce annual ryegrass (<em>Lolium rigidum</em> Gaud.) and wild radish (<em>Raphanus raphanistrum</em> L.) growth and seed production. <em>Crop &amp; Pasture Science</em>, CP26182. <a href="https://doi.org/10.1071/CP26182">DOI:10.1071/CP26182</a></li>
 <li><strong>Olita, T., Sung, B., Sharma, A., Cao, Z., Mapulanga-Hulston, J., Gibberd, M.</strong> (2025). Fungicide Resistance Management in West Australia’s Wheatbelt. <em>Scientific Data</em>, 12(1), 502. <a href="https://doi.org/10.1038/s41597-025-04840-0">DOI:10.1038/s41597-025-04840-0</a></li>
 <li><strong>Cao, Z., Brown, J., Gibberd, M., Easton, J., Rakshit, S.</strong> (2024). Optimal design for on-farm strip trials—systematic or randomised? <em>Field Crops Research</em>, 318, 109594. <a href="https://doi.org/10.1016/j.fcr.2024.109594">DOI:10.1016/j.fcr.2024.109594</a></li>
 <li><strong>Olita, T., Cao, Z., Gibberd, M.</strong> (2024). Economic analysis of crop protection strategies: Comparing the value of increased fungicide inputs and crop genetic improvement in managing Ascochyta Blight in Australian Chickpeas. <em>Pest Management Science</em>. <a href="https://doi.org/10.1002/ps.8319">DOI:10.1002/ps.8319</a></li>
@@ -454,16 +470,28 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 </section>
+<section id="grants-awards" class="level2">
+<h2 class="anchored" data-anchor-id="grants-awards">Grants &amp; Awards</h2>
+<ul>
+<li><strong>SAE Research Grant 2027</strong>, Faculty of Science and Engineering, Curtin University — lead investigator, <em>Quantifying and Communicating Crop Yield Loss Due to Disease: A Bayesian Evidence Synthesis and Decision-Support Pilot</em></li>
+<li><strong>Curtin Research Excellence and Impact Awards 2026</strong> — finalist, for research translation in on-farm experimentation</li>
+<li><strong>Faculty Travel Grant</strong>, Faculty of Science and Engineering, Curtin University, 2026</li>
+<li><strong>Curtin Ignition scholarship</strong>, 2023</li>
+<li><strong>Travel awards</strong>, Bayes Comp &amp; University of Otago (2018) and University of Otago (2016)</li>
+<li><strong>MBIE-funded doctoral scholarship</strong>, New Zealand, 2014–2018</li>
+</ul>
+</section>
 <section id="conference-presentations-invited-seminars" class="level2">
 <h2 class="anchored" data-anchor-id="conference-presentations-invited-seminars">Conference Presentations &amp; Invited Seminars</h2>
 <ul>
+<li><strong>December 2026</strong> — Australasian Applied Statistics Conference (AASC), Mooloolaba: <em>A geostatistical framework for spatial sampling design and data integration in on-farm experimentation</em></li>
 <li><strong>December 2025</strong> — Australian Statistical Conference (ASC), Perth: <em>Design and Spatial Analysis of On-Farm Strip Trials: From Principles to Simulation Evaluations</em></li>
 <li><strong>November 2025</strong> — International Biometric Society (IBS) Meeting, Canberra: <em>Bayesian Ordinal Regression for Crop Development and Disease Assessment</em></li>
 <li><strong>October 2025</strong> — Australian National University (ANU) Seminar Series: <em>Design and Spatial Analysis of On-Farm Strip Trials</em></li>
-<li><strong>September 2024</strong> — Australian Applied Statistics Conference, Rottnest: <em>Case Studies in Advanced Analysis of Large Strip On-farm Experiments</em></li>
+<li><strong>September 2024</strong> — Australasian Applied Statistics Conference (AASC), Rottnest: <em>Case Studies in Advanced Analysis of Large Strip On-farm Experiments</em></li>
 <li><strong>August 2024</strong> — AAGI Mini-Symposium: <em>A Bayesian Workflow for Spatially Correlated Random Effects in On-farm Experiment</em></li>
 <li><strong>May 2024</strong> — Pawsey Centre: <em>Analytics Innovations in On-farm Experiments</em></li>
-<li><strong>December 2022</strong> — Australian Applied Statistics Conference, Inverloch: <em>Optimal design for OFE: systematic or randomised?</em></li>
+<li><strong>December 2022</strong> — Australasian Applied Statistics Conference (AASC), Inverloch: <em>Optimal design for OFE: systematic or randomised?</em></li>
 <li><strong>November 2022</strong> — StatsPD@Waite: <em>A Bayesian Workflow for Spatially Correlated Random Effects in On-farm Experiment</em></li>
 <li><strong>September 2020</strong> — SAGI Symposium: <em>On-farm Strip Trials: going beyond small plot experiments</em></li>
 <li><strong>December 2019</strong> — IBS, Adelaide: <em>Model selection and principle of parsimony in statistical modelling in agriculture</em></li>
@@ -473,17 +501,20 @@ ul.task-list li input[type="checkbox"] {
 <section id="professional-service-engagement" class="level2">
 <h2 class="anchored" data-anchor-id="professional-service-engagement">Professional Service &amp; Engagement</h2>
 <ul>
-<li><strong>Professional societies</strong> — International Biometric Society Australasian Region (IBS-AR) committee member and Young Statisticians organising committee; International Society of Precision Agriculture — OFE community member and Australia representative</li>
+<li><strong>Professional societies</strong> — elected council member, International Biometric Society Australian Region (2025–present); council member, Australasian Applied Statistics Conference (AASC, 2026–present); committee member, Australasian GenStat Users Association (2026–2027); IBS Young Statisticians organising committee; International Society of Precision Agriculture — OFE community, Australia representative</li>
+<li><strong>School committees</strong> — member, EECMS AI Themes 2 (Applied AI Practice &amp; Discipline Integration) and 4 (Data, Risk, Governance &amp; Compliance), 2026–present</li>
 <li><strong>Peer review</strong> — reviewer for <em>Spatial Statistics</em> and the <em>Journal of Agricultural Science</em> (2026), among others</li>
-<li><strong>Mentoring</strong> — mentor in the NZSA–Australia early-career mentoring program (one-year program, 2026); short-term mentor for the WA Government Student Startup and Innovation Challenge 2026 (mentored a school team selected as Grand Finalists)</li>
+<li><strong>Mentoring</strong> — mentor in the NZSA–Australia early-career mentoring program (one-year program, 2026); short-term mentor for the WA Government Student Startup and Innovation Challenge 2026 (mentored a school team that placed second in the Grand Final)</li>
 <li><strong>Assessment panels</strong> — Curtin Scholarship Assessment Panel (2026, assessed 11 applicants); Wheatley Family Foundation Scholarship assessment; invited assessor for IBS-AR scholarships (2026)</li>
-<li><strong>Competitions &amp; outreach</strong> — contributor to the Simon Marais Mathematics Competition; Curtin Open Day volunteer and developer of the interactive “Data to Decision” demo (2026)</li>
+<li><strong>Competitions &amp; outreach</strong> — Curtin coordinator for the Simon Marais Mathematics Competition (Curtin’s first participation, 2026); Curtin Open Day volunteer and developer of the interactive “Data to Decision” demo (2026)</li>
 <li><strong>Workshops</strong> — EECMS–CCDM Collaborative Workshop (March 2026), fostering cross-school collaboration in agricultural data analytics</li>
+<li><strong>International collaboration</strong> — with the University of Hohenheim (Germany) on on-farm experimentation, and a new collaboration with Tianjin Normal University (China), 2026</li>
 </ul>
 </section>
 <section id="software-applications" class="level2">
 <h2 class="anchored" data-anchor-id="software-applications">Software &amp; Applications</h2>
 <ul>
+<li><strong><a href="https://www.zcao.space/ofeIntegrateR/">ofeIntegrateR</a></strong> — R package for planning soil and crop sampling in on-farm strip trials and analysing the resulting data, with no proprietary software required</li>
 <li><strong><a href="https://journalsuggester.com/">Journal Suggester</a></strong> — web app recommending suitable journals for a manuscript from its title &amp; abstract using semantic similarity and domain heuristics</li>
 <li><strong><a href="https://www.statsjourney.com">Stats Journey</a></strong> — interactive learning platform with visual explanations of statistical concepts, from sampling to Bayesian inference</li>
 <li><strong><a href="https://stat-opt-demo.netlify.app/">Data to Decision</a></strong> — game-based web experience teaching data-driven decision making, built for Curtin Open Day 2026</li>
@@ -509,15 +540,50 @@ ul.task-list li input[type="checkbox"] {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -592,11 +658,30 @@ ul.task-list li input[type="checkbox"] {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/www\.zcao\.space");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -610,8 +695,70 @@ ul.task-list li input[type="checkbox"] {
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -625,6 +772,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -787,44 +935,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -922,6 +1080,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">
