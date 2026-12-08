@@ -9,6 +9,7 @@ listing:
   id: all-posts
   contents: posts
   sort: "date desc"
+  image-placeholder: /assets/images/default_post_cover.svg
   type: default
   categories: true
   sort-ui: [date, title]

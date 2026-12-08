@@ -3,6 +3,7 @@ title: "Faculty Research Grant: Bayesian Evidence Synthesis of Crop Yield Loss D
 date: 2026-12-08
 categories: ["Research", "Grants", "Bayesian"]
 description: "I've been awarded a 2027 SAE Research Grant from Curtin's Faculty of Science and Engineering for a Bayesian evidence-synthesis pilot on crop yield loss due to disease."
+image: /assets/images/sae_grant_cover.svg
 ---
 
 Good news to end the year: I've been awarded a **2027 SAE Research Grant**, a seed grant from Curtin's Faculty of Science and Engineering, as lead investigator, with Toto Olita and Ayalsew Zerihun from the Centre for Crop and Disease Management (CCDM).

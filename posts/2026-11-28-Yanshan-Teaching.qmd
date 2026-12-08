@@ -3,6 +3,7 @@ title: "Teaching Principles of Statistics at Yanshan University"
 date: 2026-11-28
 categories: ["Teaching", "Statistics"]
 description: "Ten intensive days teaching Principles of Statistics to 90 students at Yanshan University, China, and what I'd change next year."
+image: /assets/images/yanshan2026_cover.svg
 ---
 
 From **19 to 28 November** I was at **Yanshan University (YSU)** in Qinhuangdao, China, teaching **Principles of Statistics** as part of Curtin's teaching partnership with YSU. It was the first time I've taught a whole unit in this intensive format: nine lectures over ten days, to 90 students across four classes, plus a group of students retaking the unit.

@@ -3,6 +3,7 @@ title: "AASC 2026, Mooloolaba: Spatial Sampling Design and Data Integration in O
 date: 2026-12-02
 categories: ["Conference", "Statistics", "Research"]
 description: "My AASC 2026 talk on how to sample soil and crops in on-farm strip trials, and when to combine samples with sensor maps."
+image: /assets/images/aasc2026_cover.svg
 ---
 
 On 2 December I presented at the **Australasian Applied Statistics Conference (AASC 2026)** in Mooloolaba, following on from my [ASC Perth talk](2025-12-02-ASC-Perth.qmd) last year. That talk was about designing and analysing on-farm strip trials; this one was about the samples we take inside them.

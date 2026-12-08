@@ -6,6 +6,7 @@ listing:
   id: recent-posts
   contents: posts
   sort: "date desc"
+  image-placeholder: /assets/images/default_post_cover.svg
   type: grid
   grid-columns: 3
   max-items: 6
