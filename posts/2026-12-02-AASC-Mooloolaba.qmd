@@ -1,0 +1,20 @@
+---
+title: "AASC 2026, Mooloolaba: Spatial Sampling Design and Data Integration in On-Farm Experimentation"
+date: 2026-12-02
+categories: ["Conference", "Statistics", "Research"]
+description: "My AASC 2026 talk on how to sample soil and crops in on-farm strip trials, and when to combine samples with sensor maps."
+---
+
+On 2 December I presented at the **Australasian Applied Statistics Conference (AASC 2026)** in Mooloolaba, following on from my [ASC Perth talk](2025-12-02-ASC-Perth.qmd) last year. That talk was about designing and analysing on-farm strip trials; this one was about the samples we take inside them.
+
+**Authors:** **Zhanglong Cao**, Suman Rakshit, Barbara Kachigunda, Julia Easton, Adam Sparks, Mark Gibberd
+
+The talk answered three questions growers and agronomists often ask us:
+
+- **Soil samples:** use a grid with cores no more than half the variogram range apart, plus a few close pairs; with an EM38 map, adjust the grid using the map.
+- **Crop samples:** count at evenly spaced stations, at the same spots in every strip, and treat the strip, not the quadrat, as the unit.
+- **Samples + maps:** combining the two helps most when the response is sparse, e.g. hand cuts with NDVI.
+
+The main message: **question first, evidence second, sampling third.** The advice is now part of our standard operating procedure for on-farm trials, and it is implemented in the R package [ofeIntegrateR](https://www.zcao.space/ofeIntegrateR/).
+
+Thanks to my co-authors in EECMS and CCDM, and to the AASC organisers. Funded by GRDC through the AAGI program.

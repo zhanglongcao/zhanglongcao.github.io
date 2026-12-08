@@ -1,0 +1,42 @@
+---
+title: "Teaching Principles of Statistics at Yanshan University"
+date: 2026-11-28
+categories: ["Teaching", "Statistics"]
+description: "Ten intensive days teaching Principles of Statistics to 90 students at Yanshan University, China, and what I'd change next year."
+---
+
+From **19 to 28 November** I was at **Yanshan University (YSU)** in Qinhuangdao, China, teaching **Principles of Statistics** as part of Curtin's teaching partnership with YSU. It was the first time I've taught a whole unit in this intensive format: nine lectures over ten days, to 90 students across four classes, plus a group of students retaking the unit.
+
+## 📚 What we covered
+
+The unit runs from probability through to basic inference:
+
+1. Probability (counting, conditional probability, total probability and Bayes)
+2. Random variables
+3. Expectation and variance
+4. Discrete models (binomial, Poisson)
+5. Continuous models (normal, exponential, gamma)
+6. Joint distributions
+7. Functions of random variables and the Central Limit Theorem
+8. Inference for proportions and variances
+9. Contingency tables and χ² tests
+
+Each lecture came with a workshop of practice problems. I also prepared a computer lab in R for every topic, plus daily recaps, two quiz reviews, a final review and a practice test.
+
+## 🧭 What I learned
+
+**Nine topics in nine days is a lot.** We fell behind after the first day and spent the rest of the visit catching up. The foundations (probability and random variables) needed more time than I'd planned. The last two topics, which carry a big share of the final exam, felt the most rushed.
+
+**The R labs mostly didn't happen.** All nine labs were ready, but the students had other courses and exams running at the same time, and the lectures and workshops used up the time. Halfway through I cut the labs down to short live R demos. One thing that did work: the exam came with a short table of statistical values, each one labelled with the R function that produces it (e.g. `pnorm(z)`). Students still have to standardise and choose the right value themselves, and they also see where the numbers come from.
+
+**Low-stakes quizzes worked well.** The two quizzes were deliberately straightforward and didn't need a calculator. They kept students working steadily without adding pressure, and the final exam was where students were separated.
+
+## 🔧 For next year
+
+- Trim the lecture notes: drop or move to "further reading" the topics we never assessed, and give the time back to the foundations and the inference topics at the end.
+- Either remove the R labs or keep two or three short sessions on *reading* R output rather than writing code.
+- Keep the quiz and exam style, with the R-generated table of values.
+
+## 🙏 Thanks
+
+Thank you to the YSU staff who looked after the timetable, printing and logistics, to my Curtin colleagues who coordinate the partnership, and to the students for their patience as we raced through the material together.

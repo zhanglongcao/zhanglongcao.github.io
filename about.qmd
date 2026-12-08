@@ -20,7 +20,7 @@ My recent work includes decision-support tools, optimal design for on-farm exper
 **Lecturer in Statistics, EECMS** — Curtin University <br>
 *Aug 2025 – Present*
 
-- Teaching statistical methodology and applied analytics (unit coordinator for STAT2001 and STAT2004)
+- Teaching statistical methodology and applied analytics (unit coordinator for STAT2001 and STAT2004 at Curtin, and Principles of Statistics at Yanshan University, China)
 - Supervising HDR and honours projects in Bayesian and spatial statistics
 - Extending on-farm experimental design frameworks
 

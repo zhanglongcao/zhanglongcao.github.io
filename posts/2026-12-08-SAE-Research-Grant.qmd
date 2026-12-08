@@ -1,0 +1,12 @@
+---
+title: "Faculty Research Grant: Bayesian Evidence Synthesis of Crop Yield Loss Due to Disease"
+date: 2026-12-08
+categories: ["Research", "Grants", "Bayesian"]
+description: "I've been awarded a 2027 SAE Research Grant from Curtin's Faculty of Science and Engineering for a Bayesian evidence-synthesis pilot on crop yield loss due to disease."
+---
+
+Good news to end the year: I've been awarded a **2027 SAE Research Grant**, a seed grant from Curtin's Faculty of Science and Engineering, as lead investigator, with Toto Olita and Ayalsew Zerihun from the Centre for Crop and Disease Management (CCDM).
+
+The project is called *Quantifying and Communicating Crop Yield Loss Due to Disease: A Bayesian Evidence Synthesis and Decision-Support Pilot*. Many field studies measure how much yield is lost to disease, but their results are scattered and hard to compare. We'll combine them in a Bayesian framework to estimate yield loss with honest uncertainty, and turn the results into something growers and advisers can use.
+
+It builds on a living database of crop-loss studies that two of my Master of Predictive Analytics students built this year. The project runs through 2027, and I'll share updates here as it progresses.

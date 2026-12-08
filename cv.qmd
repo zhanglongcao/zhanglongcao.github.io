@@ -15,7 +15,7 @@ aliases:
 [Aug 2025 – Present]{.cv-dates} <br>
 **Lecturer in Statistics** — School of Electrical Engineering, Computing and Mathematical Sciences (EECMS), Curtin University
 
-- Unit coordinator for STAT2001 (Semester 1, 2026) and STAT2004 Analytics for Observational Data (Semester 2, 2026)
+- Unit coordinator for STAT2001/STAT5008 (Semester 1, 2026) and STAT2004 Analytics for Observational Data (Semester 2, 2026)
 - Supervision of PhD, honours, and master's project students in Bayesian, spatial, and applied statistics
 - Leading statistical research in the GRDC on-farm experimentation (OFE) research portfolio
 :::
@@ -48,6 +48,7 @@ aliases:
 
 - **GRDC On-Farm Experimentation Portfolio (OFE 2C)** — statistical lead; Milestone 3 achieved (2026). Design, spatial analysis, and simulation evaluation of large strip trials.
 - **OFE simulation & modelling methods** — simulation studies comparing trial designs and analysis methods (GWR, LMM, GAM, Gaussian processes) for on-farm experiments.
+- **Spatial sampling design & data integration for OFE** — geostatistical guidelines for soil and crop sampling in strip trials and for combining sparse samples with sensor maps; implemented in the R package [ofeIntegrateR](https://www.zcao.space/ofeIntegrateR/).
 - **Bayesian ordinal models for crop development** — cumulative logit models for growth-scale (Zadoks) and disease-severity data from WA field trials, with the Facey Group and DPIRD colleagues.
 - **Weed control & crop protection analytics (AHRI)** — statistical analysis for Australian Herbicide Resistance Initiative studies, including long-term no-till (WANTFA) and pasture–crop rotation trials, with UWA collaborators.
 - **Economics of crop protection & genetic improvement** — meta-analysis and economic modelling of fungicide inputs and crop genetic improvement with Curtin collaborators.
@@ -55,32 +56,33 @@ aliases:
 
 ## Teaching
 
-- **STAT2001** — Unit Coordinator, Curtin University, Semester 1, 2026
+- **STAT2001/STAT5008 Mathematical Statistics** — Unit Coordinator, Curtin University, Semester 1, 2026
 - **STAT2004 Analytics for Observational Data** — Unit Coordinator, Curtin University, Semester 2, 2026
-- **Principles of Statistics** — Unit Coordinator, Yanshan University (China), November 2026
+- **Principles of Statistics** — Unit Coordinator, Yanshan University (China), November 2026 (10-day intensive unit, 90 students; Curtin–Yanshan international teaching collaboration)
+- **STAT3001 Statistical Modelling** — Lecturer, Curtin University, Semester 2, 2025
 - **STATS 110 Summer School** — Teaching Fellow, University of Otago, 2016–2018
 
 ## Supervision
 
-- **PhD co-supervision** — PhD candidate (MPhil upgraded to PhD) in on-farm experimentation statistics; a second PhD candidate commencing in 2026
-- **Honours co-supervision** — one-year honours project in actuarial science (ongoing)
+- **HDR co-supervision** — three HDR candidates: one converted from MPhil to PhD (passed Milestone 2, 2026); one commenced in May 2026 on an RTP scholarship (passed Milestone 1, 2026); and one continuing candidate
+- **Honours supervision** — actuarial science honours dissertation on valuing variable annuity portfolios with attention-based transformer models (2026)
 - **Master's project supervision (COMP6019)** — two master's computing project students, completed 2026
-- **Student team project (ICTE3002/5001, Human Computer Interface)** — supervised a student team building a mobile calendar & scheduling app, completed 2026
-- **Honours examination** — external examiner for an honours thesis, 2026
+- **Undergraduate projects (2026)** — COMP3004 Computer Project; three MATH3004 Industrial Projects; an ICTE3002/5001 Human Computer Interface team project (mobile calendar & scheduling app); and a UREP summer research project on machine-learning benchmarks for spectral data
+- **Examination** — Honours and Master's thesis examiner (2024–present); HDR milestone examiner (2025–present)
 
 ## Publications
 
-### In Press / Under Review (2026)
+### Preprints
 
-<!-- TODO: replace with full citations once published -->
-
-- **Ashworth, M., et al. (incl. Cao, Z.)** Crop protection and weed competition study (AHRI). *Crop Protection* — accepted, 2026.
-- **Ashworth, M., et al. (incl. Cao, Z.)** Companion crop protection study (AHRI). *Crop Protection* — under review.
-- **Ashworth, M., et al. (incl. Cao, Z.)** Weed management study (AHRI). *Crop & Pasture Science* — in revision.
-- **Olita, T., et al. (incl. Cao, Z.)** Crop genetic improvement analysis — submitted, June 2026.
+- **Cao, Z., Rakshit, S., Kachigunda, B., Easton, J., Gibberd, M.** (2026). Statistical Elements of a Successful Farm-scale Trial. arXiv preprint: [2610.38297](https://arxiv.org/abs/2610.38297)
+- **Cao, Z., Megirian, R., Nguyen, M., Sparks, A.H.** (2026). Bayesian Ordinal Analysis of Cereal Growth Stage Data from Oat Trials in Western Australia. arXiv preprint: [2610.37384](https://arxiv.org/abs/2610.37384)
 
 ### Published
 
+- **Flower, K.C., Ashworth, M., Khalil, Y., Cordingley, N., Ward, P., Lujan Rocha, R., Baxter, S., Cao, Z.** (2027). Seed set control in annual ryegrass (*Lolium rigidum*) is a major driver of long-term seedbank reduction in cropping systems. *European Journal of Agronomy*, 182, 128370. [DOI:10.1016/j.eja.2026.128370](https://doi.org/10.1016/j.eja.2026.128370)
+- **Olita, T., Sharma, A., Cao, Z., Sheikh, A.T., See, P.T., Phan, H., Zerihun, A., Gibberd, M.** (2026). Asymmetric Economic Impacts of Crop Genetic Resistance Gain and Loss: Evidence from the Wheat–Tan Spot Pathosystem. *Phytopathology*. [DOI:10.1094/PHYTO-03-26-0067-R](https://doi.org/10.1094/PHYTO-03-26-0067-R)
+- **Ashworth, M., Lujan Rocha, R., Baxter, S., Khalil, Y., Cao, Z., Flower, K.** (2026). Stacking wheat (*Triticum aestivum* L.) seeding rate and pre-emergent herbicide choice for annual ryegrass (*Lolium rigidum* Gaud.) control in dry-seeded crops. *Crop Protection*, 107769. [DOI:10.1016/j.cropro.2026.107769](https://doi.org/10.1016/j.cropro.2026.107769)
+- **Ashworth, M., Lujan Rocha, R., Baxter, S., Khalil, Y., Cao, Z., Flower, K.** (2026). Canola (*Brassica napus*) hybrids and higher crop seeding rate consistently reduce annual ryegrass (*Lolium rigidum* Gaud.) and wild radish (*Raphanus raphanistrum* L.) growth and seed production. *Crop & Pasture Science*, CP26182. [DOI:10.1071/CP26182](https://doi.org/10.1071/CP26182)
 - **Olita, T., Sung, B., Sharma, A., Cao, Z., Mapulanga-Hulston, J., Gibberd, M.** (2025). Fungicide Resistance Management in West Australia's Wheatbelt. *Scientific Data*, 12(1), 502. [DOI:10.1038/s41597-025-04840-0](https://doi.org/10.1038/s41597-025-04840-0)
 - **Cao, Z., Brown, J., Gibberd, M., Easton, J., Rakshit, S.** (2024). Optimal design for on-farm strip trials—systematic or randomised? *Field Crops Research*, 318, 109594. [DOI:10.1016/j.fcr.2024.109594](https://doi.org/10.1016/j.fcr.2024.109594)
 - **Olita, T., Cao, Z., Gibberd, M.** (2024). Economic analysis of crop protection strategies: Comparing the value of increased fungicide inputs and crop genetic improvement in managing Ascochyta Blight in Australian Chickpeas. *Pest Management Science*. [DOI:10.1002/ps.8319](https://doi.org/10.1002/ps.8319)
@@ -94,15 +96,25 @@ aliases:
 - **Cao, Z., Bryant, D., Parry, M.** (2018). Adaptive Sequential MCMC for Combined State and Parameter Estimation. arXiv preprint: [1803.07734](https://arxiv.org/abs/1803.07734)
 - **Cao, Z., Bryant, D., Parry, M.** (2018). V-Splines and Bayes Estimate. arXiv preprint: [1803.07645](https://arxiv.org/abs/1803.07645)
 
+## Grants & Awards
+
+- **SAE Research Grant 2027**, Faculty of Science and Engineering, Curtin University — lead investigator, *Quantifying and Communicating Crop Yield Loss Due to Disease: A Bayesian Evidence Synthesis and Decision-Support Pilot*
+- **Curtin Research Excellence and Impact Awards 2026** — finalist, for research translation in on-farm experimentation
+- **Faculty Travel Grant**, Faculty of Science and Engineering, Curtin University, 2026
+- **Curtin Ignition scholarship**, 2023
+- **Travel awards**, Bayes Comp & University of Otago (2018) and University of Otago (2016)
+- **MBIE-funded doctoral scholarship**, New Zealand, 2014–2018
+
 ## Conference Presentations & Invited Seminars
 
+- **December 2026** — Australasian Applied Statistics Conference (AASC), Mooloolaba: *A geostatistical framework for spatial sampling design and data integration in on-farm experimentation*
 - **December 2025** — Australian Statistical Conference (ASC), Perth: *Design and Spatial Analysis of On-Farm Strip Trials: From Principles to Simulation Evaluations*
 - **November 2025** — International Biometric Society (IBS) Meeting, Canberra: *Bayesian Ordinal Regression for Crop Development and Disease Assessment*
 - **October 2025** — Australian National University (ANU) Seminar Series: *Design and Spatial Analysis of On-Farm Strip Trials*
-- **September 2024** — Australian Applied Statistics Conference, Rottnest: *Case Studies in Advanced Analysis of Large Strip On-farm Experiments*
+- **September 2024** — Australasian Applied Statistics Conference (AASC), Rottnest: *Case Studies in Advanced Analysis of Large Strip On-farm Experiments*
 - **August 2024** — AAGI Mini-Symposium: *A Bayesian Workflow for Spatially Correlated Random Effects in On-farm Experiment*
 - **May 2024** — Pawsey Centre: *Analytics Innovations in On-farm Experiments*
-- **December 2022** — Australian Applied Statistics Conference, Inverloch: *Optimal design for OFE: systematic or randomised?*
+- **December 2022** — Australasian Applied Statistics Conference (AASC), Inverloch: *Optimal design for OFE: systematic or randomised?*
 - **November 2022** — StatsPD@Waite: *A Bayesian Workflow for Spatially Correlated Random Effects in On-farm Experiment*
 - **September 2020** — SAGI Symposium: *On-farm Strip Trials: going beyond small plot experiments*
 - **December 2019** — IBS, Adelaide: *Model selection and principle of parsimony in statistical modelling in agriculture*
@@ -110,15 +122,18 @@ aliases:
 
 ## Professional Service & Engagement
 
-- **Professional societies** — International Biometric Society Australasian Region (IBS-AR) committee member and Young Statisticians organising committee; International Society of Precision Agriculture — OFE community member and Australia representative
+- **Professional societies** — elected council member, International Biometric Society Australian Region (2025–present); council member, Australasian Applied Statistics Conference (AASC, 2026–present); committee member, Australasian GenStat Users Association (2026–2027); IBS Young Statisticians organising committee; International Society of Precision Agriculture — OFE community, Australia representative
+- **School committees** — member, EECMS AI Themes 2 (Applied AI Practice & Discipline Integration) and 4 (Data, Risk, Governance & Compliance), 2026–present
 - **Peer review** — reviewer for *Spatial Statistics* and the *Journal of Agricultural Science* (2026), among others
-- **Mentoring** — mentor in the NZSA–Australia early-career mentoring program (one-year program, 2026); short-term mentor for the WA Government Student Startup and Innovation Challenge 2026 (mentored a school team selected as Grand Finalists)
+- **Mentoring** — mentor in the NZSA–Australia early-career mentoring program (one-year program, 2026); short-term mentor for the WA Government Student Startup and Innovation Challenge 2026 (mentored a school team that placed second in the Grand Final)
 - **Assessment panels** — Curtin Scholarship Assessment Panel (2026, assessed 11 applicants); Wheatley Family Foundation Scholarship assessment; invited assessor for IBS-AR scholarships (2026)
-- **Competitions & outreach** — contributor to the Simon Marais Mathematics Competition; Curtin Open Day volunteer and developer of the interactive "Data to Decision" demo (2026)
+- **Competitions & outreach** — Curtin coordinator for the Simon Marais Mathematics Competition (Curtin's first participation, 2026); Curtin Open Day volunteer and developer of the interactive "Data to Decision" demo (2026)
 - **Workshops** — EECMS–CCDM Collaborative Workshop (March 2026), fostering cross-school collaboration in agricultural data analytics
+- **International collaboration** — with the University of Hohenheim (Germany) on on-farm experimentation, and a new collaboration with Tianjin Normal University (China), 2026
 
 ## Software & Applications
 
+- **[ofeIntegrateR](https://www.zcao.space/ofeIntegrateR/)** — R package for planning soil and crop sampling in on-farm strip trials and analysing the resulting data, with no proprietary software required
 - **[Journal Suggester](https://journalsuggester.com/)** — web app recommending suitable journals for a manuscript from its title & abstract using semantic similarity and domain heuristics
 - **[Stats Journey](https://www.statsjourney.com)** — interactive learning platform with visual explanations of statistical concepts, from sampling to Bayesian inference
 - **[Data to Decision](https://stat-opt-demo.netlify.app/)** — game-based web experience teaching data-driven decision making, built for Curtin Open Day 2026
